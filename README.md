@@ -1,0 +1,69 @@
+# Playwright 101 Coding Assignment
+
+This repository contains three Playwright TypeScript specs for the TestMu AI Selenium Playground. The tests are configured to run in parallel on the LambdaTest Cloud Playwright Grid across two browser/OS combinations:
+
+- Windows 10, Chromium
+- Windows 10, Firefox
+
+LambdaTest capabilities are enabled for network logs, video recording, screenshots/visual logs, and console logs.
+
+## Test Scenarios
+
+- `tests/simple-form-demo.spec.ts` opens the Simple Form Demo, enters `Welcome to TestMu AI`, clicks **Get Checked Value**, and validates the displayed message.
+- `tests/drag-drop-sliders.spec.ts` opens Drag & Drop Sliders and drags the **Default value 15** slider until the displayed range value is `95`.
+- `tests/input-form-submit.spec.ts` opens Input Form Submit, validates the browser required-field error, fills all fields, selects **United States** by visible text, submits the form, and validates the success message.
+
+## Prerequisites
+
+- Node.js 18 or newer
+- npm
+- LambdaTest username and access key
+
+## Setup
+
+Install dependencies:
+
+```powershell
+npm install
+```
+
+Set LambdaTest credentials in the current PowerShell session:
+
+```powershell
+$env:LT_USERNAME = 'your_lambdatest_username'
+$env:LT_ACCESS_KEY = 'your_lambdatest_access_key'
+$env:LT_BUILD_NAME = 'Playwright 101 Assignment'
+```
+
+You can also copy `.env.example` to `.env` for local reference, but the scripts read credentials from environment variables.
+
+## Run Tests
+
+Run all tests in parallel on LambdaTest:
+
+```powershell
+npm test
+```
+
+List the tests without running browsers:
+
+```powershell
+npm run test:list
+```
+
+Open the HTML report after a run:
+
+```powershell
+npm run report
+```
+
+## LambdaTest Capabilities
+
+The cloud capabilities are configured in `playwright.config.ts`:
+
+- `network: true`
+- `video: true`
+- `visual: true`
+- `console: true`
+
+These options enable the requested network logs, video recordings, screenshots/visual logs, and console logs during execution on LambdaTest.
