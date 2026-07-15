@@ -13,6 +13,10 @@ LambdaTest capabilities are enabled for network logs, video recording, screensho
 - `tests/drag-drop-sliders.spec.ts` opens Drag & Drop Sliders and drags the **Default value 15** slider until the displayed range value is `95`.
 - `tests/input-form-submit.spec.ts` opens Input Form Submit, validates the browser required-field error, fills all fields, selects **United States** by visible text, submits the form, and validates the success message.
 
+## Shared Test Helpers
+
+`tests/playground.ts` contains shared helpers used by the specs to keep each test focused on its scenario. It opens the Selenium Playground, dismisses the cookie banner when present, navigates to the requested example, waits for the expected page heading, and provides `waitUntilReady` for visible, enabled elements before interacting with them.
+
 ## Prerequisites
 
 - Node.js 18 or newer
