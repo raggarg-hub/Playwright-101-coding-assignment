@@ -6,6 +6,7 @@ This repository contains three Playwright TypeScript specs for the TestMu AI Sel
 - Windows 10, Firefox
 
 LambdaTest capabilities are enabled for network logs, video recording, screenshots/visual logs, and console logs.
+Playwright video recording is also enabled so execution videos are attached to the generated HTML report.
 
 ## Test Scenarios
 
@@ -60,6 +61,8 @@ Open the HTML report after a run:
 ```powershell
 npm run report
 ```
+
+The HTML report includes Playwright video attachments for each executed test.
 
 ## LambdaTest Capabilities
 
