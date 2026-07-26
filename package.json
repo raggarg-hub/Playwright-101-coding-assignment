@@ -5,12 +5,17 @@
   "private": true,
   "scripts": {
     "test": "playwright test",
-    "test:list": "playwright test --list",
-    "test:headed": "playwright test --headed",
+    "test:cloud": "playwright test",
+    "test:local": "set PLAYWRIGHT_TARGET=local&& playwright test",
+    "test:list": "set PLAYWRIGHT_TARGET=local&& playwright test --list",
+    "test:list:cloud": "playwright test --list",
+    "test:headed": "set PLAYWRIGHT_TARGET=local&& playwright test --headed",
+    "typecheck": "tsc --noEmit",
     "report": "playwright show-report"
   },
   "devDependencies": {
     "@playwright/test": "1.61.1",
+    "@types/node": "^26.1.1",
     "typescript": "^5.8.3"
   }
 }

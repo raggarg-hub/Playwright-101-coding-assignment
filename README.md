@@ -5,8 +5,9 @@ This repository contains three Playwright TypeScript specs for the TestMu AI Sel
 - Windows 10, Chromium
 - Windows 10, Firefox
 
-LambdaTest capabilities are enabled for network logs, video recording, screenshots/visual logs, and console logs.
-Playwright video recording is also enabled so execution videos are attached to the generated HTML report.
+LambdaTest capabilities are enabled for network logs, video recording, screenshots/visual logs, and console logs. Playwright video recording is also enabled so execution videos are attached to the generated HTML report.
+
+The default test command runs on LambdaTest. Local scripts are also available for fast validation and test discovery without consuming LambdaTest automation minutes.
 
 ## Test Scenarios
 
@@ -16,7 +17,9 @@ Playwright video recording is also enabled so execution videos are attached to t
 
 ## Shared Test Helpers
 
-`tests/playground.ts` contains shared helpers used by the specs to keep each test focused on its scenario. It opens the Selenium Playground, dismisses the cookie banner when present, navigates to the requested example, waits for the expected page heading, and provides `waitUntilReady` for visible, enabled elements before interacting with them.
+`tests/playground.ts` contains shared helpers used by the specs to keep each test focused on its scenario. It opens the Selenium Playground through the configured Playwright `baseURL`, dismisses the cookie banner when present, navigates to the requested example, waits for the expected page heading, and provides `waitUntilReady` for visible, enabled elements before interacting with them.
+
+The specs use Playwright web-first assertions instead of fixed sleeps, so the tests wait for the expected UI state and fail with clearer errors when a control does not reach the requested value.
 
 ## Prerequisites
 
@@ -50,10 +53,28 @@ Run all tests in parallel on LambdaTest:
 npm test
 ```
 
-List the tests without running browsers:
+Run the same tests locally without LambdaTest:
+
+```powershell
+npm run test:local
+```
+
+List the tests locally without running browsers or requiring LambdaTest credentials:
 
 ```powershell
 npm run test:list
+```
+
+List the LambdaTest projects. This still requires `LT_USERNAME` and `LT_ACCESS_KEY` because the cloud projects are loaded from the LambdaTest configuration:
+
+```powershell
+npm run test:list:cloud
+```
+
+Run a TypeScript compile check:
+
+```powershell
+npm run typecheck
 ```
 
 Open the HTML report after a run:

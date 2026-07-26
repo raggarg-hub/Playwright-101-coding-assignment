@@ -4,6 +4,7 @@ const buildName = process.env.LT_BUILD_NAME ?? `Playwright 101 Assignment - ${ne
 const username = process.env.LT_USERNAME;
 const accessKey = process.env.LT_ACCESS_KEY;
 const playwrightClientVersion = process.env.LT_PLAYWRIGHT_VERSION ?? require('@playwright/test/package.json').version;
+const runOnLambdaTest = (process.env.PLAYWRIGHT_TARGET ?? 'lambdatest').toLowerCase() !== 'local';
 
 function lambdaTestEndpoint(browserName: string, browserVersion: string, platform: string) {
   if (!username || !accessKey) {
@@ -49,23 +50,40 @@ export default defineConfig({
     video: 'on'
   },
   projects: [
-    {
-      name: 'Windows 10 - Chromium',
-      use: {
-        ...devices['Desktop Chrome'],
-        connectOptions: {
-          wsEndpoint: lambdaTestEndpoint('Chrome', 'latest', 'Windows 10')
-        }
-      }
-    },
-    {
-      name: 'Windows 10 - Firefox',
-      use: {
-        ...devices['Desktop Firefox'],
-        connectOptions: {
-          wsEndpoint: lambdaTestEndpoint('pw-firefox', 'latest', 'Windows 10')
-        }
-      }
-    }
+    ...(runOnLambdaTest
+      ? [
+          {
+            name: 'Windows 10 - Chromium',
+            use: {
+              ...devices['Desktop Chrome'],
+              connectOptions: {
+                wsEndpoint: lambdaTestEndpoint('Chrome', 'latest', 'Windows 10')
+              }
+            }
+          },
+          {
+            name: 'Windows 10 - Firefox',
+            use: {
+              ...devices['Desktop Firefox'],
+              connectOptions: {
+                wsEndpoint: lambdaTestEndpoint('pw-firefox', 'latest', 'Windows 10')
+              }
+            }
+          }
+        ]
+      : [
+          {
+            name: 'Local Chromium',
+            use: {
+              ...devices['Desktop Chrome']
+            }
+          },
+          {
+            name: 'Local Firefox',
+            use: {
+              ...devices['Desktop Firefox']
+            }
+          }
+        ])
   ]
 });

@@ -5,6 +5,9 @@
     "moduleResolution": "Node",
     "strict": true,
     "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "lib": ["ES2022", "DOM"],
+    "noEmit": true,
     "skipLibCheck": true,
     "types": ["node", "@playwright/test"]
   },
