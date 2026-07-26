@@ -29,6 +29,8 @@ async function dragSliderToValue(page: Page, slider: Locator, value: number) {
 
     await page.keyboard.press(currentValue > value ? 'ArrowLeft' : 'ArrowRight');
   }
+
+  throw new Error(`Slider value did not reach ${value}. Current value: ${await slider.inputValue()}`);
 }
 
 test('Drag & Drop Sliders changes default value 15 slider to 95', async ({ page }) => {
@@ -40,10 +42,8 @@ test('Drag & Drop Sliders changes default value 15 slider to 95', async ({ page 
 
   await waitUntilReady(slider);
   await expect(rangeValue).toHaveText('15', { timeout: 30_000 });
-  await page.waitForTimeout(2_000);
 
   await dragSliderToValue(page, slider, 95);
-  await page.waitForTimeout(2_000);
 
   await expect(rangeValue).toHaveText('95');
 });

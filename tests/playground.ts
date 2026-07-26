@@ -1,9 +1,7 @@
 import { expect, type Page } from '@playwright/test';
 
-const playgroundUrl = 'https://www.testmuai.com/selenium-playground/';
-
 export async function openPlaygroundExample(page: Page, linkName: string, headingName: string) {
-  await page.goto(playgroundUrl, { waitUntil: 'domcontentloaded' });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
   await dismissCookieBanner(page);
 
   const exampleLink = page.getByRole('link', { name: linkName });
