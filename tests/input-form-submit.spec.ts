@@ -1,6 +1,26 @@
-import { expect, test } from '@playwright/test';
+import { expect, type Locator, test } from '@playwright/test';
 
 import { openPlaygroundExample, waitUntilReady } from './playground';
+
+const requiredFieldMessagePattern = /please|fill|required|select/i;
+
+async function expectFormValidity(submitButton: Locator, isValid: boolean) {
+  await expect
+    .poll(async () => submitButton.evaluate((button: HTMLButtonElement) => button.closest('form')?.checkValidity()))
+    .toBe(isValid);
+}
+
+async function expectFirstInvalidFieldMessage(submitButton: Locator) {
+  await expect
+    .poll(
+      async () =>
+        submitButton.evaluate(
+          (button: HTMLButtonElement) => button.closest('form')?.querySelector<HTMLInputElement>(':invalid')?.validationMessage ?? ''
+        ),
+      { timeout: 10_000 }
+    )
+    .toMatch(requiredFieldMessagePattern);
+}
 
 test('Input Form Submit validates required fields and submits completed form', async ({ page }) => {
   await openPlaygroundExample(page, 'Input Form Submit', 'Form Demo');
@@ -19,18 +39,9 @@ test('Input Form Submit validates required fields and submits completed form', a
 
   const submitButton = page.getByRole('button', { name: 'Submit' });
   await waitUntilReady(submitButton);
-  await expect.poll(async () => submitButton.evaluate((button: HTMLButtonElement) => button.closest('form')?.checkValidity())).toBe(false);
+  await expectFormValidity(submitButton, false);
   await submitButton.evaluate((button: HTMLButtonElement) => button.closest('form')?.reportValidity());
-
-  await expect
-    .poll(
-      async () =>
-        submitButton.evaluate(
-          (button: HTMLButtonElement) => button.closest('form')?.querySelector<HTMLInputElement>(':invalid')?.validationMessage ?? ''
-        ),
-      { timeout: 10_000 }
-    )
-    .toMatch(/please|fill|required|select/i);
+  await expectFirstInvalidFieldMessage(submitButton);
 
   await nameInput.fill('Ragini Garg');
   await emailInput.fill('rag.garg@example.com');
@@ -44,9 +55,7 @@ test('Input Form Submit validates required fields and submits completed form', a
   await stateInput.fill('New York');
   await zipInput.fill('10001');
 
-  await expect
-    .poll(async () => submitButton.evaluate((button: HTMLButtonElement) => button.closest('form')?.checkValidity()), { timeout: 10_000 })
-    .toBe(true);
+  await expectFormValidity(submitButton, true);
   await submitButton.click();
 
   await expect(page.getByText('Thanks for contacting us, we will get back to you shortly.')).toBeVisible({ timeout: 30_000 });
